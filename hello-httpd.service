@@ -1,0 +1,13 @@
+[Unit]
+Description=Hello World Apache HTTP Server
+
+[Service]
+RuntimeDirectory=hello-httpd
+Environment=LD_LIBRARY_PATH=%h/.local/opt/hello-httpd/usr/lib/x86_64-linux-gnu
+ExecStart=%h/.local/opt/hello-httpd/usr/sbin/apache2 -f %h/projects/hello/httpd.conf -DFOREGROUND
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
