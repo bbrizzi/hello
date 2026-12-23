@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello, World!</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: #fff8eb;
+      color: #172f53;
+      text-align: center;
+    }
+    svg { width: clamp(9rem, 26vmin, 18rem); }
+    h1 {
+      margin: .2em 0 0;
+      font: bold clamp(2rem, 12vw, 9rem)/1.1 Georgia, serif;
+      letter-spacing: -.065em;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs><clipPath id="earth"><circle cx="100" cy="100" r="85"/></clipPath></defs>
+      <g clip-path="url(#earth)">
+        <circle cx="100" cy="100" r="85" fill="#498dff"/>
+        <path fill="#a3e781" d="M12 61Q47 5 102 11L98 31Q92 42 70 42T52 62Q53 73 35 82L10 90ZM188 46L153 47Q122 61 152 77T169 112L192 127ZM22 114Q39 105 53 130T96 153Q113 153 94 191H19ZM132 179Q119 154 151 149T188 137V185Z"/>
+      </g>
+      <g fill="#172f53">
+        <ellipse cx="76" cy="93" rx="6" ry="10"/>
+        <ellipse cx="124" cy="93" rx="6" ry="10"/>
+      </g>
+      <path d="M82 116Q100 138 118 116" fill="none" stroke="#172f53" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <h1>Hello, World!</h1>
+  </main>
+</body>
+</html>
