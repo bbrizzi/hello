@@ -54,3 +54,15 @@ else
     if [[ -n "$old" ]]; then switch_release "$old"; healthy; fi
     exit 1
 fi
+# Keep the two most recent working releases, plus any unrecognized directories.
+python3 - "$base" <<'PY'
+from pathlib import Path
+import re
+import shutil
+import sys
+base = Path(sys.argv[1])
+keep = {(base / name).resolve() for name in ('current', 'previous')}
+for path in (base / 'releases').iterdir():
+    if path not in keep and re.fullmatch(r'[0-9a-f]{40}\.[A-Za-z0-9]{6}', path.name) and not path.is_symlink():
+        shutil.rmtree(path)
+PY
