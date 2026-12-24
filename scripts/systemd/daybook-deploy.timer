@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for a new Daybook commit
+
+[Timer]
+OnStartupSec=15
+OnUnitInactiveSec=30
+AccuracySec=3
+
+[Install]
+WantedBy=timers.target

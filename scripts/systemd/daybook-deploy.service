@@ -1,0 +1,8 @@
+[Unit]
+Description=Deploy local main to Daybook
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projects/hello
+Environment=DAYBOOK_REPO=%h/projects/hello
+ExecStart=%h/.local/share/daybook/deploy.sh --auto

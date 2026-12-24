@@ -1,0 +1,17 @@
+[Unit]
+Description=Daybook personal dashboard
+After=network.target
+
+[Service]
+WorkingDirectory=%h/.local/share/daybook/current
+Environment=DAYBOOK_STATIC=frontend/dist
+Environment=DAYBOOK_DB=%h/.local/share/daybook/daybook.sqlite
+Environment=PYTHONPATH=packages
+ExecStart=/usr/bin/python3 -m uvicorn backend.main:app --host 127.0.0.1 --port 8080
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
