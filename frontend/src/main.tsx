@@ -324,7 +324,14 @@ function Tasks({
           e.preventDefault();
           if (!draft.trim()) return;
           update([
-            { id: crypto.randomUUID(), text: draft.trim(), done: false, star },
+            {
+              id:
+                crypto.randomUUID?.() ??
+                crypto.getRandomValues(new Uint32Array(4)).join("-"),
+              text: draft.trim(),
+              done: false,
+              star,
+            },
             ...tasks,
           ]);
           setDraft("");

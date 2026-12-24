@@ -22,7 +22,9 @@ with closing(sqlite3.connect(database)) as db:
     db.execute('CREATE TABLE IF NOT EXISTS items (key TEXT PRIMARY KEY, value TEXT NOT NULL)')
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=['localhost', '127.0.0.1'])
+hosts = ['localhost', '127.0.0.1']
+hosts.extend(host.strip() for host in os.getenv('DAYBOOK_HOSTS', '').split(',') if host.strip())
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
 
 
 @app.middleware('http')
