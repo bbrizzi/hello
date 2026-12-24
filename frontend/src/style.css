@@ -438,7 +438,7 @@ dialog input {
   }
   .landscape {
     height: 96px;
-    right: -65px;
+    right: 0; width: 100%;
     mask-image: linear-gradient(0deg, #000 30%, transparent 100%);
   }
   .hero p {

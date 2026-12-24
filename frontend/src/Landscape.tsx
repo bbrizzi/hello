@@ -46,7 +46,7 @@ function ridge(
 }
 export function Landscape() {
   return (
-    <svg className="landscape" viewBox="0 0 720 180" aria-hidden="true">
+    <svg className="landscape" viewBox="0 0 720 180" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="sky" x2="0" y2="1">
           <stop stopColor="#deddfb" />
